@@ -1,43 +1,588 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" dir="ltr">
   <head>
+    <!-- Codificación y renderizado -->
     <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    
+    <!-- 🚀 RENDIMIENTO - Preconexiones y prefetch -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//www.google-analytics.com">
+    
+    <!-- Favicon moderno (SVG + PNG fallbacks) -->
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using create-react-app"
-    />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16x16.png">
+    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png">
+    <link rel="mask-icon" href="%PUBLIC_URL%/safari-pinned-tab.svg" color="#d946ef">
+    
+    <!-- 🌐 SEO - Metadatos esenciales -->
+    <title>Baguiwear | Belleza en cada línea - Tienda Online de Moda Femenina</title>
+    <meta name="description" content="Baguiwear: belleza en cada línea. Descubre nuestra exclusiva colección de ropa de mujer. accesorios con diseños únicos que realzan tu belleza natural. Envíos gratis +100€." />
+    <meta name="keywords" content="ropa de mujer, moda femenina, vestidos, blusas, tendencias moda, tienda online ropa, bagui, belleza en cada línea, fashion woman" />
+    <meta name="author" content="Baguiwear Team" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <link rel="canonical" href="https://baguiwear.com/" />
+    
+    <!-- 🌐 SEO - Localización - SOLO DOMINIO PRINCIPAL SIN /es NI /en -->
+    <meta name="locale" content="es-ES" />
+    
+    <!-- 🌐 SEO - Open Graph -->
+    <meta property="og:site_name" content="Baguiwear" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://baguiwear.com/" />
+    <meta property="og:title" content="Baguiwear - Belleza en cada línea | Moda Femenina Exclusiva" />
+    <meta property="og:description" content="Descubre la colección que realza tu belleza natural. Vestidos, blusas y accesorios diseñados para la mujer moderna." />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image-baguiwear-1200x630.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bagui - Colección de moda femenina" />
+    <meta property="og:locale" content="es_ES" />
+    
+    <!-- 🌐 SEO - Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@baguiwear" />
+    <meta name="twitter:creator" content="@baguiwear" />
+    <meta name="twitter:title" content="Baguiwear - Belleza en cada línea" />
+    <meta name="twitter:description" content="Moda femenina que realza tu belleza natural. Nueva colección disponible." />
+    <meta name="twitter:image" content="%PUBLIC_URL%/twitter-card-baguiwear-1200x600.jpg" />
+    <meta name="twitter:image:alt" content="Modelo luciendo ropa Baguiwear" />
+    
+    <!-- 💅 UX/PWA - Tema y colores -->
+    <meta name="theme-color" content="#d946ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#a21caf" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="msapplication-TileColor" content="#d946ef" />
+    <meta name="msapplication-config" content="%PUBLIC_URL%/browserconfig.xml" />
+    
+    <!-- ♿ ACCESIBILIDAD - Meta tags -->
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="date=no" />
+    <meta name="format-detection" content="address=no" />
+    <meta name="format-detection" content="email=no" />
+    
+    <!-- 💅 UX/PWA - Manifest -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" crossorigin="use-credentials" />
+    
+    <!-- 💅 UX/PWA - Splash screen iOS -->
+    <link rel="apple-touch-startup-image" href="%PUBLIC_URL%/splash-baguiwear-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="%PUBLIC_URL%/splash-baguiwear-750x1294.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="%PUBLIC_URL%/splash-baguiwear-1242x2148.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    <link rel="apple-touch-startup-image" href="%PUBLIC_URL%/splash-baguiwear-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+    
+    <!-- 🚀 RENDIMIENTO - Preload crítico -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap">
+    <link rel="preload" as="font" href="https://fonts.gstatic.com/s/playfairdisplay/v30/nuFvD-vYSZviVYUb_rj3ij__anPXJzDwcbmjWBN2PKdFvXDXbtXK-F2qC0s.woff2" crossorigin>
+    
+    <!-- 🚀 RENDIMIENTO - Lazy loading para fuentes no críticas -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap">
+    </noscript>
+    
+    <!-- 🌐 SEO - Schema.org Structured Data (E-commerce) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Baguiwear",
+      "description": "Tienda online de ropa de mujer. Belleza en cada línea.",
+      "url": "https://baguiwear.com",
+      "logo": "https://baguiwear.com/logo.png",
+      "image": "https://baguiwear.com/store-image.jpg",
+      "telephone": "+34 900 123 456",
+      "email": "hola@baguiwear.com",
+      "priceRange": "€€",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Madrid",
+        "addressCountry": "ES"
+      },
+      "sameAs": [
+        "https://www.instagram.com/baguiwear",
+        "https://www.facebook.com/baguiwear",
+        "https://www.pinterest.com/baguiwear"
+      ],
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "makesOffer": {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Product",
+          "name": "Colección Baguiwear",
+          "description": "Moda femenina exclusiva"
+        }
+      }
+    }
+    </script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://baguiwear.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nueva Colección",
+          "item": "https://baguiwear.com/nueva-coleccion"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vestidos",
+          "item": "https://baguiwear.com/vestidos"
+        }
+      ]
+    }
+    </script>
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    <!-- 🔒 SEGURIDAD - Política CSP (se aplicaría via headers, aquí para documentación) -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      img-src 'self' data: https:;
+      connect-src 'self' https://www.google-analytics.com;
+    " />
+
+    <!-- 🔒 SEGURIDAD - Otros headers de seguridad -->
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    
+    <!-- CSS crítico inline para renderizado inmediato -->
+    <style>
+      /* 🚀 RENDIMIENTO - CSS crítico con estética Baguiwear */
+      :root {
+        --primary-color: #d946ef;
+        --primary-light: #f0abfc;
+        --primary-dark: #a21caf;
+        --secondary-color: #fdf4ff;
+        --accent-gold: #fbbf24;
+        --text-primary: #1f2937;
+        --text-secondary: #6b7280;
+        --text-light: #f9fafb;
+        --bg-primary: #ffffff;
+        --bg-secondary: #fdf2f8;
+        --bg-soft: #fff9fe;
+      }
+      
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text-primary: #f9fafb;
+          --text-secondary: #e5e7eb;
+          --bg-primary: #111827;
+          --bg-secondary: #1f2937;
+          --bg-soft: #2d1b3a;
+        }
+      }
+      
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      
+      body {
+        font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      
+      /* ♿ ACCESIBILIDAD - Enfoque visible */
+      :focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+      
+      /* 🚀 RENDIMIENTO - Loading optimizado con estilo Baguiwear */
+      #root {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-soft) 100%);
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      
+      .loading-spinner {
+        width: 64px;
+        height: 64px;
+        border: 3px solid rgba(217, 70, 239, 0.1);
+        border-top: 3px solid var(--primary-color);
+        border-right: 3px solid var(--primary-light);
+        border-radius: 50%;
+        animation: spin 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      
+      .loading-text {
+        color: var(--primary-color);
+        font-size: 1.2rem;
+        font-weight: 400;
+        font-family: 'Playfair Display', serif;
+        letter-spacing: 2px;
+      }
+      
+      .loading-tagline {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        font-style: italic;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* ♿ ACCESIBILIDAD - Contraste y legibilidad */
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      
+      /* Scroll suave para navegadores que lo soportan */
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      
+      /* No JavaScript warning */
+      .no-js-warning {
+        display: none;
+        background: #be185d;
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+        font-weight: 600;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 10000;
+      }
+      
+      .no-js .no-js-warning {
+        display: block;
+      }
+      
+      .no-js #root {
+        display: none;
+      }
+      
+      /* Skip link accesibilidad */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--primary-color);
+        color: white;
+        padding: 8px 16px;
+        z-index: 1000;
+        text-decoration: none;
+        border-radius: 0 0 8px 0;
+        transition: top 0.2s ease;
+      }
+      
+      .skip-link:focus {
+        top: 0;
+      }
+      
+      /* Mejoras de tipografía mientras cargan las fuentes */
+      .font-loading {
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      
+      .font-loading h1, .font-loading h2 {
+        font-family: Georgia, serif;
+      }
+      
+      /* Badge decorativo para "Belleza en cada línea" */
+      .brand-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-color) 100%);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+    </style>
+    
+    <!-- 📊 ANALÍTICA - Google Tag Manager -->
+    <script>
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-BAGUIWEAR');
+    </script>
   </head>
+  
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+    <!-- 📊 ANALÍTICA - Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-BAGUIWEAR" height="0" width="0" style="display:none;visibility:hidden" aria-hidden="true"></iframe>
+    </noscript>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+    <!-- ♿ ACCESIBILIDAD - Skip to main content -->
+    <a href="#main-content" class="skip-link" aria-label="Saltar al contenido principal">
+      Saltar al contenido principal
+    </a>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    <!-- ♿ ACCESIBILIDAD - No JavaScript Warning -->
+    <div class="no-js-warning" role="alert">
+      ⚠️ Para una experiencia completa, necesitas habilitar JavaScript en tu navegador.
+    </div>
+    
+    <!-- 🚀 RENDIMIENTO - Loading Screen con identidad Baguiwear -->
+    <div id="loading" role="status" aria-live="polite" aria-label="Cargando tienda Baguiwear">
+      <div class="loading-container">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <div class="loading-text">Baguiwear</div>
+        <div class="loading-tagline">belleza en cada línea</div>
+      </div>
+    </div>
+    
+    <!-- 💅 UX - Main Application -->
+    <div id="root">
+      <!-- React app se montará aquí -->
+    </div>
+
+    <!-- 🚀 RENDIMIENTO - Scripts optimizados -->
+    <script>
+      // Remover clase no-js y manejar estados de carga
+      document.documentElement.classList.remove('no-js');
+      document.documentElement.classList.add('js');
+      
+      // 🚀 RENDIMIENTO - Carga progresiva de fuentes (Playfair Display + Montserrat)
+      (function() {
+        var WebFontConfig = {
+          google: { 
+            families: ['Playfair Display:400,500,600,700', 'Montserrat:300,400,500,600'],
+            text: 'Baguiwear belleza en cada línea ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+          },
+          timeout: 3000,
+          active: function() {
+            document.documentElement.classList.remove('font-loading');
+            document.documentElement.classList.add('font-loaded');
+          },
+          inactive: function() {
+            document.documentElement.classList.remove('font-loading');
+            document.documentElement.classList.add('font-fallback');
+          }
+        };
+        
+        var wf = document.createElement('script');
+        wf.src = 'https://ajax.googleapis.com/ajax/libs/webfont/1/webfont.js';
+        wf.type = 'text/javascript';
+        wf.async = true;
+        var s = document.getElementsByTagName('script')[0];
+        s.parentNode.insertBefore(wf, s);
+      })();
+
+      // 📊 ANALÍTICA - Web Vitals
+      const reportWebVitals = (onPerfEntry) => {
+        if (onPerfEntry && onPerfEntry instanceof Function) {
+          import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
+            getCLS(onPerfEntry);
+            getFID(onPerfEntry);
+            getFCP(onPerfEntry);
+            getLCP(onPerfEntry);
+            getTTFB(onPerfEntry);
+          });
+        }
+      };
+
+      // 🚀 RENDIMIENTO - Remover loading screen con transición suave
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var loadingElement = document.getElementById('loading');
+          if (loadingElement) {
+            loadingElement.style.opacity = '0';
+            loadingElement.style.transition = 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            setTimeout(function() {
+              loadingElement.style.display = 'none';
+              loadingElement.setAttribute('aria-hidden', 'true');
+            }, 600);
+          }
+        }, 1000);
+      });
+
+      // 📊 ANALÍTICA - Performance monitoring
+      if ('performance' in window) {
+        window.addEventListener('load', function() {
+          setTimeout(function() {
+            const perfData = window.performance.timing;
+            const pageLoadTime = perfData.loadEventEnd - perfData.navigationStart;
+            const domReadyTime = perfData.domContentLoadedEventEnd - perfData.navigationStart;
+            
+            // Enviar a analytics
+            if (window.gtag) {
+              gtag('event', 'timing_complete', {
+                'name': 'page_load',
+                'value': pageLoadTime,
+                'event_category': 'Load Performance'
+              });
+              
+              gtag('event', 'timing_complete', {
+                'name': 'dom_ready',
+                'value': domReadyTime,
+                'event_category': 'Load Performance'
+              });
+            }
+          }, 0);
+        });
+      }
+
+      // 💅 UX/PWA - Service Worker Registration
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('%PUBLIC_URL%/sw.js')
+            .then(function(registration) {
+              console.log('Baguiwear SW registered: ', registration);
+            })
+            .catch(function(registrationError) {
+              console.log('Baguiwear SW registration failed: ', registrationError);
+            });
+        });
+      }
+
+      // 🌍 INTERNACIONALIZACIÓN - Detección de idioma
+      const userLang = navigator.language || navigator.userLanguage;
+      const supportedLangs = ['es', 'en'];
+      if (!supportedLangs.includes(userLang.split('-')[0])) {
+        // Redirigir o cargar traducciones según necesidad
+      }
+
+      // 🚀 RENDIMIENTO - Prefetch para navegación probable
+      window.addEventListener('load', function() {
+        // Prefetch recursos para siguientes páginas
+        const categories = ['vestidos', 'blusas', 'pantalones', 'accesorios'];
+        categories.forEach(category => {
+          const link = document.createElement('link');
+          link.rel = 'prefetch';
+          link.href = `/categoria/${category}`;
+          link.as = 'document';
+          document.head.appendChild(link);
+        });
+      });
+
+      // Manejo de errores global
+      window.addEventListener('error', function(e) {
+        console.error('Baguiwear error:', e.error);
+        if (window.gtag) {
+          gtag('event', 'exception', {
+            'description': e.error.message,
+            'fatal': false
+          });
+        }
+      });
+
+      // 📊 ANALÍTICA - Eventos de e-commerce
+      window.baguiwearEvents = {
+        viewProduct: function(productId, productName, price) {
+          if (window.gtag) {
+            gtag('event', 'view_item', {
+              currency: 'EUR',
+              value: price,
+              items: [
+                {
+                  item_id: productId,
+                  item_name: productName,
+                  currency: 'EUR',
+                  price: price
+                }
+              ]
+            });
+          }
+        },
+        addToCart: function(productId, productName, price, quantity = 1) {
+          if (window.gtag) {
+            gtag('event', 'add_to_cart', {
+              currency: 'EUR',
+              value: price * quantity,
+              items: [
+                {
+                  item_id: productId,
+                  item_name: productName,
+                  currency: 'EUR',
+                  price: price,
+                  quantity: quantity
+                }
+              ]
+            });
+          }
+        }
+      };
+
+      // 📊 ANALÍTICA - Inicializar Web Vitals en producción
+      if (process.env.NODE_ENV === 'production') {
+        reportWebVitals(console.log);
+      }
+    </script>
+
+    <!-- 🚀 RENDIMIENTO - Scripts diferidos para analytics -->
+    <script defer src="https://www.google-analytics.com/analytics.js"></script>
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-BAGUIWEAR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-BAGUIWEAR', {
+        page_title: document.title,
+        page_location: window.location.href,
+        send_page_view: true
+      });
+    </script>
   </body>
 </html>
